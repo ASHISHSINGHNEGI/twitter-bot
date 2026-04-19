@@ -26,7 +26,7 @@ export class GeminiContentGenerator {
     const prompt = prompts[Math.floor(Math.random() * prompts.length)];
     console.log("Using prompt:", prompt);
     const result = await this.ai.models.generateContent({
-      model: process.env.GEMINI_MODEL_NAME || "gemini-2.0-flash",
+      model: process.env.GEMINI_MODEL_NAME!,
       contents: prompt,
     });
     const response = await result.text;
@@ -61,7 +61,7 @@ export class GeminiContentGenerator {
   }
 
   async generatePost(
-    contentType: ContentType = "mixed"
+    contentType: ContentType = "mixed",
   ): Promise<string | null> {
     try {
       switch (contentType) {
